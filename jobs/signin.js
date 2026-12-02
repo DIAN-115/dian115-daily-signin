@@ -496,17 +496,21 @@ async function jyingPostSignin(ctx, session, baseUrl, auth) {
 
 function jyingRewardMessage(body, stats, fallback) {
   const source = stats && typeof stats === 'object' ? stats : (body && body.data) || body || {}
+  const prefix = String(body?.message || fallback || '')
   const parts = []
-  if (source.reward_points !== undefined || source.points !== undefined) {
+  const hasPoints = /积分/.test(prefix)
+  const hasExp = /EXP|经验/i.test(prefix)
+  const hasDays = /(累计|连续)\s*\d+\s*天/.test(prefix)
+
+  if (!hasPoints && (source.reward_points !== undefined || source.points !== undefined)) {
     parts.push(`获得 ${source.reward_points ?? source.points} 积分`)
   }
-  if (source.reward_exp !== undefined || source.exp !== undefined) {
+  if (!hasExp && (source.reward_exp !== undefined || source.exp !== undefined)) {
     parts.push(`${source.reward_exp ?? source.exp} EXP`)
   }
-  if (source.my_total_days !== undefined || source.total_days !== undefined) {
+  if (!hasDays && (source.my_total_days !== undefined || source.total_days !== undefined)) {
     parts.push(`累计 ${source.my_total_days ?? source.total_days} 天`)
   }
-  const prefix = body?.message || fallback
   return parts.length ? `${prefix}，${parts.join('，')}` : prefix
 }
 
@@ -621,8 +625,7 @@ function aggregateOutcome(sites) {
 function siteLine(site) {
   if (!site) return ''
   const label = site.outcome === 'success' ? '签到成功' : site.outcome === 'already' ? '今日已签到' : site.outcome === 'skipped' ? '已跳过' : '签到失败'
-  const detail = site.detail ? `（${site.detail}）` : ''
-  return `${site.site}：${label} - ${site.message || '-'}${detail}`
+  return `${site.site}：${label} - ${site.message || '-'}`
 }
 
 async function updateHistory(ctx, result) {
