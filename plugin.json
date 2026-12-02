@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "toter.daily.signin",
   "name": "每日签到助手",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "author": "NoboDy",
   "description": "多账号看板式每日签到助手：支持通用 AI/JSON 接口、蜗牛 4K/MacCMS 目录站与聚影账号 API，按自选时间自动签到、连续天数与签到日历；账号密码仅保存在插件加密 KV。",
   "requires": {
