@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "repository": {
+    "id": "DIAN-115.dian115-daily-signin",
+    "name": "每日签到助手仓库",
+    "homepage": "https://github.com/DIAN-115/dian115-daily-signin"
+  },
+  "plugins": [
+    {
+      "id": "toter.daily.signin",
+      "name": "每日签到助手",
+      "version": "0.0.2",
+      "author": "Deity丶",
+      "description": "多账号看板式每日签到助手：支持通用 AI/JSON 接口、蜗牛 4K/MacCMS 目录站与聚影账号 API，按自选时间自动签到、连续天数与签到日历；账号密码仅保存在插件加密 KV。",
+      "homepage": "https://github.com/DIAN-115/dian115-daily-signin",
+      "repository_url": "https://github.com/DIAN-115/dian115-daily-signin",
+      "icon": "https://raw.githubusercontent.com/DIAN-115/dian115-daily-signin/main/ui/icon.svg",
+      "changelog": "v0.0.2：通知行移除尾部英文原始字段；聚影奖励按原始文案去重，避免积分、EXP 与天数重复展示；支持通用 AI/JSON、MacCMS 目录站与聚影 API 三类适配器。",
+      "source_url": "https://raw.githubusercontent.com/DIAN-115/dian115-daily-signin/main/dist/toter-daily-signin-0.0.2.protected-v4.dian115p",
+      "sha256": "75acb52d1826eaf6abfe48daf02204e86493930a365babfdbea27055bd87d299",
+      "delivery": "protected-v4",
+      "permissions": [],
+      "keywords": [
+        "签到",
+        "多账号",
+        "MacCMS",
+        "聚影",
+        "每日打卡",
+        "定时签到"
+      ],
+      "declared_usage": {
+        "purpose": "每天按用户在页面选择的时间，自动登录多个配置站点并分别提交每日签到；未启用账号、未填写站点地址或未到所选时间时不执行请求。选择已知站点类型时可回填对应站点地址，用户可修改；账号密码只保存在插件私有加密 KV，签到时只发往配置的站点域名，不读取宿主、浏览器或其他第三方保存的凭据。",
+        "sites": [
+          "用户在插件页面填写的签到站点 HTTPS 地址；插件不内置默认站点地址",
+          "蜗牛 4K / MacCMS 目录站，例如 https://www.wn4k.com",
+          "聚影账号 API 站点，例如 https://www.jying.top"
+        ],
+        "apis": [
+          "通用 AI 站点：/auth/me、/auth/login、/user/signin（拼接在配置站点域名下）",
+          "MacCMS 目录站：/user/login.html、/index.php/user/checkin.html（拼接在配置站点域名下）",
+          "聚影账号 API：/api/csrf/、/api/app/login/、/api/app/checkin/stats/、/api/app/checkin/do/（拼接在配置站点域名下）"
+        ],
+        "credentials": "站点账号密码保存在插件加密 KV，不写入插件源码、任务日志、历史记录或通知内容。",
+        "notifications": "按页面开关推送成功、已签到或失败汇总结果。"
+      }
+    }
+  ]
+}
